@@ -1,0 +1,38 @@
+# macOS
+.DS_Store
+
+# Flutter / Dart
+.dart_tool/
+.packages
+.pub/
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+.metadata
+
+# IDEs
+.idea/
+.vscode/
+*.iml
+
+# Firebase local files
+.firebase/
+.firebaserc
+
+# Secrets / keys
+*.p8
+*.pem
+*.key
+
+# Firebase app config (public repo: keep out)
+GoogleService-Info.plist
+google-services.json
+
+# Random exports (optional)
+*.csv
+*.eml
+
+# Secrets
+.env
+.env.*
+*.p8

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opening Syne...</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #007AFF 0%, #5856D6 100%);
+            color: white;
+        }
+        .container {
+            text-align: center;
+            padding: 2rem;
+        }
+        .spinner {
+            border: 4px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top: 4px solid white;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="spinner"></div>
+        <h1>Opening Syne...</h1>
+        <p>If the app doesn't open, <a href="#" id="fallback" style="color: white; text-decoration: underline;">click here</a></p>
+    </div>
+
+    <script>
+        // Get referral code from URL
+        // URL format: https://synethe.app/ref/ABC123XY
+        const path = window.location.pathname;
+        const referralCode = path.split('/ref/')[1] || path.split('/ref')[1];
+        
+        // Clean up the code (remove trailing slashes, query params, etc.)
+        const cleanCode = referralCode ? referralCode.split('/')[0].split('?')[0].split('#')[0].trim().toUpperCase() : null;
+        
+        if (cleanCode && cleanCode.length === 8) {
+            // Try to open app via deep link
+            const deepLink = `syne://ref/${cleanCode}`;
+            
+            // Attempt to open app
+            window.location.href = deepLink;
+            
+            // Fallback: If app doesn't open, redirect to App Store/Play Store
+            setTimeout(function() {
+                // Check if we're still on the page (app didn't open)
+                const userAgent = navigator.userAgent || navigator.vendor || window.opera;
+                
+                // Detect iOS
+                if (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream) {
+                    window.location.href = 'https://apps.apple.com/app/syne'; // Update with your App Store URL
+                }
+                // Detect Android
+                else if (/android/i.test(userAgent)) {
+                    window.location.href = 'https://play.google.com/store/apps/details?id=com.alessandro.cameraapp'; // Update with your Play Store URL
+                }
+                // Desktop fallback
+                else {
+                    document.getElementById('fallback').href = deepLink;
+                    document.getElementById('fallback').textContent = 'Download Syne App';
+                }
+            }, 2000);
+        } else {
+            // Invalid referral code
+            document.querySelector('h1').textContent = 'Invalid Referral Link';
+            document.querySelector('p').textContent = 'The referral link you clicked is invalid.';
+        }
+    </script>
+</body>
+</html>
+

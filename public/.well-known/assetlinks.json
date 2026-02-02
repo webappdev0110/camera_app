@@ -1,0 +1,11 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.alessandro.cameraapp",
+    "sha256_cert_fingerprints": [
+      "0C:58:65:23:6E:88:B7:E6:18:02:A6:EE:1E:34:77:9F:EB:A7:CB:FB:A6:9D:3C:DF:A6:05:7B:19:B0:DF:DE:A0"
+    ]
+  }
+}]
+

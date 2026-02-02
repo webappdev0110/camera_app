@@ -1,0 +1,14 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appID": "2D38X4998V.com.alessandro.cameraapp",
+        "paths": [
+          "/ref/*"
+        ]
+      }
+    ]
+  }
+}
+

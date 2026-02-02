@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Syne</string>
+    <string name="facebook_app_id">838663975210565</string>
+    <string name="fb_login_protocol_scheme">fb838663975210565</string>
+    <string name="facebook_client_token">fb2e27ad6ab5efc549ec1341f4aae0bf</string>
+</resources>
+
